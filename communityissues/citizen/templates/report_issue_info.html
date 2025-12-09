@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report an Issue</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        nav {
+            background-color: #34495e;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        .nav-auth {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-auth {
+            padding: 8px 16px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-register {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .btn-login {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        .intro-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .intro-section p {
+            margin-bottom: 15px;
+        }
+
+        .steps-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .steps-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            background-color: #3498db;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .step-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .categories-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .categories-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .category {
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+        }
+
+        .category h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .category p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .cta-section h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 1.05em;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .btn-report {
+            display: inline-block;
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.05em;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-report:hover {
+            background-color: #229954;
+            transform: scale(1.05);
+        }
+
+        .tips-section {
+            background-color: #fff9e6;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+            margin-bottom: 25px;
+        }
+
+        .tips-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .tips-section ul {
+            list-style: none;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .tips-section li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .tips-section li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📝 Report an Issue</h1>
+    </header>
+
+    <nav>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">🏠 Home</a>
+            <a href="{% url 'report_issue' %}">📝 Report Issue</a>
+            <a href="{% url 'track_issue' %}">🔍 Track Issue</a>
+            <a href="{% url 'dashboard' %}">📊 Dashboard</a>
+        </div>
+        <div class="nav-auth">
+            <a href="{% url 'register' %}" class="btn-auth btn-register">Register</a>
+            <a href="{% url 'login' %}" class="btn-auth btn-login">Login</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="intro-section">
+            <p>
+                <strong>Help make your community better!</strong> By reporting issues in your area, you're taking an important 
+                step toward positive change. Whether it's a pothole on your street, a water supply problem, or a public lighting issue, 
+                your report matters.
+            </p>
+            <p>
+                Once you submit a report, authorities and relevant departments will be notified. You can track the 
+                status of your issue in real-time and stay updated as progress is made.
+            </p>
+        </div>
+
+        <div class="steps-section">
+            <h3>📋 How to Report an Issue</h3>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Provide Your Details</h4>
+                    <p>Enter your name so we can keep track of your submission and contact you with updates if needed.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>Select Location & Type</h4>
+                    <p>Specify where the issue is located (village or city) and describe the exact location for authorities to identify the problem area.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Choose a Category</h4>
+                    <p>Select the type of problem from our list (water supply, roads, sanitation, electricity, traffic, etc.) so it reaches the right department.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>Provide Details & Description</h4>
+                    <p>Give a clear title for the issue and a detailed description. The more specific you are, the faster the response will be.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h4>Submit & Track</h4>
+                    <p>Once submitted, you'll receive a confirmation. Track your issue's status anytime through our platform.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="categories-section">
+            <h3>🏘️ Issue Categories</h3>
+            <div class="categories">
+                <div class="category">
+                    <h4>🚗 Traffic & Transport</h4>
+                    <p>Road damage, broken traffic signals, poor street connectivity, and vehicle-related concerns.</p>
+                </div>
+                <div class="category">
+                    <h4>💧 Water Supply</h4>
+                    <p>Water shortage, contaminated water, broken pipelines, and irregular supply issues.</p>
+                </div>
+                <div class="category">
+                    <h4>🛣️ Roads & Streets</h4>
+                    <p>Potholes, cracks, poor drainage, and overall road maintenance problems.</p>
+                </div>
+                <div class="category">
+                    <h4>🧹 Sanitation</h4>
+                    <p>Garbage collection, cleanliness issues, and waste management problems.</p>
+                </div>
+                <div class="category">
+                    <h4>💡 Street Lighting</h4>
+                    <p>Non-functional street lights, dark areas, and electrical safety concerns.</p>
+                </div>
+                <div class="category">
+                    <h4>⚡ Electricity & Utilities</h4>
+                    <p>Power outages, damaged poles, and electricity infrastructure issues.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <h3>💡 Tips for Effective Reports</h3>
+            <ul>
+                <li><strong>Be Specific:</strong> Include exact locations, street names, and landmarks.</li>
+                <li><strong>Provide Details:</strong> Explain how the issue affects daily life and why it's urgent.</li>
+                <li><strong>Accurate Category:</strong> Choose the right department so your issue gets to the right people.</li>
+                <li><strong>Stay Polite:</strong> Professional communication helps authorities respond faster.</li>
+                <li><strong>Track Progress:</strong> Use our platform to monitor the status of your report.</li>
+                <li><strong>Share Feedback:</strong> Let us know once an issue is resolved!</li>
+            </ul>
+        </div>
+
+        <div class="cta-section">
+            <h3>Ready to Make a Difference?</h3>
+            <p>Start reporting issues in your community now</p>
+            {% if logged_in %}
+                <a href="{% url 'report_problem' %}" class="btn-report">📝 Go to Report Form</a>
+            {% else %}
+                <p style="margin-bottom:12px;opacity:0.95">You must be registered and logged in to submit a report.</p>
+                <a href="{% url 'login' %}" class="btn-report">🔐 Login to Report</a>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <footer>
+        © 2025 Community Issues & Tracking Portal | All Rights Reserved
+    </footer>
+
+</body>
+</html>

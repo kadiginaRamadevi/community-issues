@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Track Issues</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        nav {
+            background-color: #34495e;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        .btn-auth {
+            padding: 8px 16px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-register {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .btn-login {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .report-item {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .report-item h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .report-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 12px 0;
+            font-size: 0.95em;
+        }
+
+        .detail {
+            background-color: #ecf0f1;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .detail-value {
+            color: #555;
+        }
+
+        .description {
+            background-color: #f9f9f9;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 12px;
+            font-size: 0.95em;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-resolved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            color: #666;
+        }
+
+        .empty-message a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🔍 Track Issues</h1>
+    </header>
+
+    <nav>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">🏠 Home</a>
+            {% if citizen_id %}
+            <a href="{% url 'report_problem' %}">📝 Report Issue</a>
+            {% else %}
+            <a href="{% url 'report_issue' %}">📝 Report Issue</a>
+            {% endif %}
+            <a href="{% url 'track_issue' %}">🔍 Track Issue</a>
+            <a href="{% url 'dashboard' %}">📊 Dashboard</a>
+        </div>
+        <div>
+            {% if is_authenticated %}
+                <span style="color: white; margin-right: 15px;">Welcome back!</span>
+            {% else %}
+                <a href="{% url 'register' %}" class="btn-auth btn-register">Register</a>
+                <a href="{% url 'login' %}" class="btn-auth btn-login">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% if is_authenticated %}
+            <h2>Your Submitted Issues</h2>
+        {% else %}
+            <h2>Recent Community Issues</h2>
+        {% endif %}
+
+        {% if reports %}
+            {% for report in reports %}
+                <div class="report-item">
+                    <h3>{{ report.problem_faced }}</h3>
+                    <div class="report-details">
+                        <div class="detail">
+                            <span class="detail-label">Location:</span>
+                            <span class="detail-value">{{ report.location }} ({{ report.get_location_type_display }})</span>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-label">Department:</span>
+                            <span class="detail-value">{{ report.department }}</span>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-label">Reported By:</span>
+                            <span class="detail-value">{{ report.name }}</span>
+                        </div>
+                        <div class="detail">
+                            <span class="detail-label">Date:</span>
+                            <span class="detail-value">{{ report.created_at|date:"M d, Y" }}</span>
+                        </div>
+                    </div>
+                    <div class="description">
+                        <strong>Description:</strong> {{ report.problem_description }}
+                    </div>
+                    <span class="status-badge status-pending">⏳ Pending Review</span>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-message">
+                {% if is_authenticated %}
+                    <p>📭 You haven't submitted any issues yet.</p>
+                    <p><a href="{% url 'report_problem' %}">Report an issue now →</a></p>
+                {% else %}
+                    <p>🔐 No issues to display. <a href="{% url 'login' %}">Log in</a> to view your submissions.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        © 2025 Community Issues & Tracking Portal | All Rights Reserved
+    </footer>
+
+</body>
+</html>

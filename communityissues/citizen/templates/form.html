@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Report a Problem</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			min-height: 100vh;
+			padding: 30px 20px;
+		}
+
+		/* Header */
+		header {
+			background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+			color: white;
+			padding: 20px 30px;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+			margin-bottom: 0;
+		}
+
+		header h1 {
+			font-size: 2em;
+			font-weight: bold;
+		}
+
+		/* Navigation */
+		nav {
+			background-color: #34495e;
+			padding: 15px 30px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+			margin-bottom: 30px;
+		}
+
+		nav .nav-links {
+			display: flex;
+			gap: 25px;
+		}
+
+		nav a {
+			color: white;
+			text-decoration: none;
+			font-weight: 500;
+			transition: color 0.3s;
+		}
+
+		nav a:hover {
+			color: #3498db;
+		}
+
+		.nav-auth {
+			display: flex;
+			gap: 12px;
+		}
+
+		.btn-auth {
+			padding: 8px 16px;
+			border-radius: 5px;
+			border: none;
+			font-weight: bold;
+			cursor: pointer;
+			text-decoration: none;
+			display: inline-block;
+			transition: all 0.3s;
+		}
+
+		.btn-register {
+			background-color: #27ae60;
+			color: white;
+		}
+
+		.btn-login {
+			background-color: #3498db;
+			color: white;
+		}
+
+		.container {
+			max-width: 800px;
+			margin: 0 auto 80px;
+		}
+
+		.form-box {
+			background: white;
+			border-radius: 12px;
+			box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+			overflow: hidden;
+		}
+
+		.form-header {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			padding: 30px;
+			text-align: center;
+		}
+
+		.form-header h2 {
+			font-size: 1.8em;
+			margin-bottom: 8px;
+		}
+
+		.form-header p {
+			font-size: 0.95em;
+			opacity: 0.95;
+		}
+
+		.form-content {
+			padding: 30px;
+		}
+
+		/* Messages */
+		.messages {
+			list-style: none;
+			padding: 0;
+			margin: 0 0 20px 0;
+		}
+
+		.messages li {
+			padding: 12px 15px;
+			border-radius: 6px;
+			margin-bottom: 10px;
+			font-weight: 500;
+			border-left: 4px solid;
+		}
+
+		.messages li[style*="color: #c0392b"] {
+			background-color: #fadbd8;
+			border-color: #c0392b;
+			color: #c0392b;
+		}
+
+		.messages li[style*="color: #16a085"] {
+			background-color: #d5f4e6;
+			border-color: #16a085;
+			color: #16a085;
+		}
+
+		/* Form Groups */
+		.form-group {
+			margin-bottom: 20px;
+		}
+
+		.row {
+			display: flex;
+			gap: 15px;
+			margin-bottom: 20px;
+		}
+
+		.col {
+			flex: 1;
+		}
+
+		/* Labels */
+		label {
+			display: block;
+			font-weight: 600;
+			font-size: 14px;
+			margin-bottom: 8px;
+			color: #2c3e50;
+			transition: color 0.3s;
+		}
+
+		label:focus-within {
+			color: #667eea;
+		}
+
+		/* Input Fields */
+		input[type="text"],
+		input[type="email"],
+		input[type="file"],
+		textarea,
+		select {
+			width: 100%;
+			padding: 12px 15px;
+			border: 2px solid #e0e0e0;
+			border-radius: 6px;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			font-size: 14px;
+			transition: all 0.3s;
+			background-color: #f8f9fa;
+		}
+
+		input[type="text"]:focus,
+		input[type="email"]:focus,
+		input[type="file"]:focus,
+		textarea:focus,
+		select:focus {
+			outline: none;
+			border-color: #667eea;
+			background-color: white;
+			box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+		}
+
+		textarea {
+			resize: vertical;
+			min-height: 120px;
+		}
+
+		/* File Input Styling */
+		input[type="file"] {
+			padding: 10px;
+		}
+
+		input[type="file"]::file-selector-button {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			padding: 8px 16px;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+			font-weight: 600;
+			margin-right: 10px;
+		}
+
+		input[type="file"]::file-selector-button:hover {
+			opacity: 0.9;
+		}
+
+		/* Section Divider */
+		.form-section {
+			margin-bottom: 25px;
+			padding-bottom: 20px;
+			border-bottom: 1px solid #e0e0e0;
+		}
+
+		.form-section:last-of-type {
+			border-bottom: none;
+		}
+
+		.section-title {
+			font-size: 1.1em;
+			font-weight: 700;
+			color: #667eea;
+			margin-bottom: 15px;
+			display: flex;
+			align-items: center;
+		}
+
+		.section-title:before {
+			content: '';
+			width: 4px;
+			height: 20px;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			border-radius: 2px;
+			margin-right: 12px;
+		}
+
+		/* Button */
+		.button-group {
+			display: flex;
+			gap: 12px;
+			justify-content: flex-end;
+			margin-top: 30px;
+			padding-top: 20px;
+			border-top: 1px solid #e0e0e0;
+		}
+
+		button[type="submit"],
+		button[type="reset"] {
+			padding: 12px 28px;
+			border: none;
+			border-radius: 6px;
+			font-size: 15px;
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.3s;
+		}
+
+		button[type="submit"] {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+		}
+
+		button[type="submit"]:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+		}
+
+		button[type="submit"]:active {
+			transform: translateY(0);
+		}
+
+		button[type="reset"] {
+			background-color: #ecf0f1;
+			color: #2c3e50;
+			border: 2px solid #bdc3c7;
+		}
+
+		button[type="reset"]:hover {
+			background-color: #bdc3c7;
+			color: white;
+		}
+
+		/* Footer */
+		footer {
+			background-color: #2c3e50;
+			color: white;
+			text-align: center;
+			padding: 15px;
+			position: fixed;
+			bottom: 0;
+			width: 100%;
+			box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+		}
+
+		/* Responsive */
+		@media (max-width: 600px) {
+			.row {
+				flex-direction: column;
+				gap: 0;
+			}
+
+			header h1 {
+				font-size: 1.5em;
+			}
+
+			nav {
+				flex-direction: column;
+				align-items: flex-start;
+			}
+
+			nav .nav-links {
+				flex-direction: column;
+				gap: 10px;
+				width: 100%;
+			}
+
+			.nav-auth {
+				width: 100%;
+				margin-top: 10px;
+			}
+
+			.button-group {
+				flex-direction: column;
+			}
+
+			button {
+				width: 100%;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<header>
+		<h1>📝 Report a Problem</h1>
+	</header>
+
+	<nav>
+		<div class="nav-links">
+			<a href="{% url 'home' %}">🏠 Home</a>
+			<a href="{% url 'report_issue' %}">📝 Report Issue</a>
+			<a href="{% url 'track_issue' %}">🔍 Track Issue</a>
+			<a href="{% url 'dashboard' %}">📊 Dashboard</a>
+		</div>
+		<div class="nav-auth">
+			<a href="{% url 'register' %}" class="btn-auth btn-register">Register</a>
+			<a href="{% url 'login' %}" class="btn-auth btn-login">Login</a>
+		</div>
+	</nav>
+
+	<div class="container">
+		<div class="form-box">
+			<div class="form-header">
+				<h2>Submit Your Report</h2>
+				<p>Help us improve your community by reporting issues</p>
+			</div>
+
+			<div class="form-content">
+				{% if messages %}
+					<ul class="messages">
+					{% for message in messages %}
+						<li style="color: {% if message.tags == 'error' %}#c0392b{% else %}#16a085{% endif %};">{{ message }}</li>
+					{% endfor %}
+					</ul>
+				{% endif %}
+
+				<form method="POST" action="{% url 'report_problem' %}">
+					{% csrf_token %}
+
+					<!-- Personal Information Section -->
+					<div class="form-section">
+						<div class="section-title">Your Information</div>
+						
+						<div class="form-group">
+							<label for="name">Full Name</label>
+							<input type="text" id="name" name="name" placeholder="Enter your full name" required>
+						</div>
+
+						<div class="form-group">
+							<label for="problem_image">Upload Image (Optional)</label>
+							<input type="file" id="problem_image" name="problem_image" accept="image/*">
+						</div>
+					</div>
+
+					<!-- Location Information Section -->
+					<div class="form-section">
+						<div class="section-title">Location Details</div>
+						
+						<div class="form-group">
+							<label for="location">Location</label>
+							<input type="text" id="location" name="location" placeholder="e.g. Main Street, Ward 5 or Market Area, Downtown" required>
+						</div>
+
+						<div class="row">
+							<div class="col">
+								<div class="form-group">
+									<label for="location_type">Location Type</label>
+									<select id="location_type" name="location_type" onchange="onLocationTypeChange()">
+										<option value="village" {% if selected == 'village' %}selected{% endif %}>🏘️ Village</option>
+										<option value="city" {% if selected == 'city' %}selected{% endif %}>🏙️ City</option>
+									</select>
+								</div>
+							</div>
+
+							<div class="col">
+								<div class="form-group">
+									<label for="department">Department/Category</label>
+									<select id="department" name="department" required>
+										{% for d in departments.village %}
+											<option value="{{ d }}" data-type="village">{{ d }}</option>
+										{% endfor %}
+										{% for d in departments.city %}
+											<option value="{{ d }}" data-type="city">{{ d }}</option>
+										{% endfor %}
+									</select>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Problem Information Section -->
+					<div class="form-section">
+						<div class="section-title">Problem Details</div>
+						
+						<div class="form-group">
+							<label for="problem_faced">Problem Title</label>
+							<input type="text" id="problem_faced" name="problem_faced" placeholder="e.g. Pothole on Main Street, Water shortage, Broken streetlight" required>
+						</div>
+
+						<div class="form-group">
+							<label for="problem_description">Problem Description</label>
+							<textarea id="problem_description" name="problem_description" placeholder="Describe the issue in detail. How does it affect the community? What immediate action is needed?" required></textarea>
+						</div>
+					</div>
+
+					<!-- Submit Section -->
+					<div class="button-group">
+						<button type="reset">Clear Form</button>
+						<button type="submit">📤 Submit Report</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<footer>
+		© 2025 Community Issues & Tracking Portal | All Rights Reserved
+	</footer>
+
+	<script>
+		function onLocationTypeChange(){
+			const type = document.getElementById('location_type').value;
+			const sel = document.getElementById('department');
+			// Show only options matching the selected type
+			for(const opt of Array.from(sel.options)){
+				if(opt.dataset.type === type){
+					opt.style.display = '';
+				} else {
+					opt.style.display = 'none';
+				}
+			}
+			// select first visible option
+			for(const opt of Array.from(sel.options)){
+				if(opt.style.display !== 'none'){
+					sel.value = opt.value;
+					break;
+				}
+			}
+		}
+
+		// initial filter on load
+		(function(){
+			const initial = '{{ selected }}' || 'village';
+			document.getElementById('location_type').value = initial;
+			onLocationTypeChange();
+		})();
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Community Issues & Tracking Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #34495e;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        .nav-auth {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-auth {
+            padding: 8px 16px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-register {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .btn-register:hover {
+            background-color: #229954;
+            transform: scale(1.05);
+        }
+
+        .btn-login {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+
+        /* Profile avatar + dropdown */
+        .profile {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #2ecc71;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .profile-name {
+            font-weight: 600;
+            color: #ecf0f1;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            right: 0;
+            top: 48px;
+            background: white;
+            color: #333;
+            border-radius: 6px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            min-width: 160px;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 50;
+        }
+
+        /* show dropdown when .open is applied (toggle via JS) */
+        .profile.open .profile-dropdown {
+            display: flex;
+        }
+
+        .profile-item {
+            padding: 10px 14px;
+            text-decoration: none;
+            color: inherit;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-item:last-child { border-bottom: none; }
+
+        .profile-item:hover { background:#f6f6f6; }
+
+        /* Hero Section with City Background */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1200&h=400&fit=crop') center/cover;
+            color: white;
+            padding: 80px 30px;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .hero h2 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Main Content */
+        .container {
+            padding: 40px 30px;
+            margin-bottom: 60px;
+        }
+
+        .welcome {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .welcome p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: #3498db;
+            margin-bottom: 12px;
+            font-size: 1.3em;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .card-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+
+        .features h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            background-color: #ecf0f1;
+            border-radius: 4px;
+        }
+
+        .feature-item h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .feature-item p {
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🏛️ Community Issues & Tracking Portal</h1>
+        <p>Report, track, and resolve community problems together</p>
+    </header>
+
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">🏠 Home</a>
+            {% if citizen_id %}
+            <a href="{% url 'report_problem' %}">📝 Report Issue</a>
+            {% else %}
+            <a href="{% url 'report_issue' %}">📝 Report Issue</a>
+            {% endif %}
+            <a href="{% url 'track_issue' %}">🔍 Track Issue</a>
+            <a href="{% url 'dashboard' %}">📊 Dashboard</a>
+        </div>
+
+        <div class="nav-auth">
+            {% if citizen_id %}
+            <div class="profile" id="siteProfile">
+                <div class="avatar">{{ citizen_name|default:"U"|slice:":1"|upper }}</div>
+                <div class="profile-name">{{ citizen_name }}</div>
+                <div class="profile-dropdown">
+                    <a href="{% url 'profile' %}" class="profile-item">View Profile</a>
+                    <a href="{% url 'logout' %}" class="profile-item">Logout</a>
+                </div>
+            </div>
+            {% else %}
+            <a href="{% url 'register' %}" class="btn-auth btn-register">Register</a>
+            <a href="{% url 'login' %}" class="btn-auth btn-login">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h2>Make Your Community Better</h2>
+        <p>Report issues in your area and help create positive change. Track their progress in real-time.</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="welcome">
+            <h2>Welcome to the Community Portal</h2>
+            <p>
+                Our mission is to empower residents to report and track community issues such as
+                road damage, water supply problems, garbage collection, street lighting, and more.
+                Together, we can create a cleaner, safer, and more organized community.
+                Start by reporting an issue or logging in to track your previous submissions.
+            </p>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <h3>Report Issues</h3>
+                <p>Submit detailed complaints about community problems in your area with photos and descriptions.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔍</div>
+                <h3>Track Status</h3>
+                <p>Check real-time progress and status updates of your submitted issues. Receive notifications on
+                    changes.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Community Dashboard</h3>
+                <p>View overall statistics, resolved reports, and trending issues in your area and nearby communities.
+                </p>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features">
+            <h2>Why Use Our Portal?</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <h4>✓ Easy to Use</h4>
+                    <p>Simple and intuitive interface for reporting and tracking issues without any hassle.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>✓ Real-Time Updates</h4>
+                    <p>Get instant notifications and updates on the status of your reported issues.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>✓ Secure & Private</h4>
+                    <p>Your personal data and reports are secure and protected with encryption.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>✓ Community Engagement</h4>
+                    <p>Connect with your community and work together to solve local problems.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>✓ Categories</h4>
+                    <p>Issues organized by categories for villages and cities—water, roads, sanitation, and more.</p>
+                </div>
+
+                <div class="feature-item">
+                    <h4>✓ Accountability</h4>
+                    <p>Track resolution timelines and hold authorities accountable for action.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 Community Issues & Tracking Portal | All Rights Reserved
+    </footer>
+
+    <script>
+        // Toggle profile dropdown on click and close when clicking outside
+        (function(){
+            var profile = document.getElementById('siteProfile');
+            if(!profile) return;
+            profile.addEventListener('click', function(e){
+                // prevent immediate document click from closing
+                e.stopPropagation();
+                profile.classList.toggle('open');
+            });
+            document.addEventListener('click', function(){
+                profile.classList.remove('open');
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
